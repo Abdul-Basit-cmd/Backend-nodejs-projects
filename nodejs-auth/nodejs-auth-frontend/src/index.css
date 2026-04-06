@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  --color-ink-950: #060608;
+  --color-ink-900: #0e0e12;
+  --color-ink-800: #16161d;
+  --color-ink-700: #1e1e28;
+  --color-ink-600: #2a2a38;
+
+  --color-ash-400: #8888a8;
+  --color-ash-300: #aaaac8;
+  --color-ash-200: #c8c8e0;
+  --color-ash-100: #e8e8f4;
+
+  --color-volt-500: #c8ff00;
+  --color-volt-400: #d4ff33;
+  --color-volt-300: #e0ff66;
+
+  --color-ember-500: #ff4d4d;
+  --color-ember-400: #ff6b6b;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-ash-100);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink-900); }
+  ::-webkit-scrollbar-thumb { background: var(--color-ink-600); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-ash-400); }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--color-volt-500);
+    color: var(--color-ink-950);
+    font-family: var(--font-display);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background-color: var(--color-volt-400); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-ghost {
+    border: 1px solid var(--color-ink-600);
+    color: var(--color-ash-300);
+    font-family: var(--font-display);
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.15s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn-ghost:hover { border-color: var(--color-ash-400); color: var(--color-ash-100); }
+  .btn-ghost:active { transform: scale(0.98); }
+  .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .input-field {
+    width: 100%;
+    background-color: var(--color-ink-800);
+    border: 1px solid var(--color-ink-600);
+    color: var(--color-ash-100);
+    font-family: var(--font-body);
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    outline: none;
+    transition: all 0.15s;
+  }
+  .input-field::placeholder { color: var(--color-ash-400); }
+  .input-field:focus {
+    border-color: var(--color-volt-500);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-volt-500) 20%, transparent);
+  }
+
+  .card {
+    background-color: var(--color-ink-900);
+    border: 1px solid var(--color-ink-700);
+    border-radius: 1rem;
+  }
+
+  .label {
+    color: var(--color-ash-300);
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: var(--font-display);
+    display: block;
+    margin-bottom: 0.375rem;
+  }
+}
+
+/* Noise overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+#root { position: relative; z-index: 1; }
+
+.stagger > * {
+  opacity: 0;
+  animation: fadeUp 0.45s ease forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.spin-slow { animation: spin-slow 1.4s linear infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
